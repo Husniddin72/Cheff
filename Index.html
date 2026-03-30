@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHEEF</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0f172a, #020617);
+  color: #fff;
+}
+
+/* HEADER */
+.header1 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo1 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #22c55e;
+}
+
+.nav1 button {
+  margin-left: 10px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+  background: #1e293b;
+  color: #fff;
+}
+
+.nav1 button:hover {
+  background: #22c55e;
+  color: #000;
+}
+
+/* PAGE */
+.page {
+  display: none;
+}
+
+.active {
+  display: block;
+}
+
+/* ADD FOOD */
+.add1 {
+  padding: 20px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.add1 input {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background: #1e293b;
+  color: #fff;
+  width: 150px;
+  transition: 0.3s;
+}
+
+.add1 input:focus {
+  outline: 2px solid #22c55e;
+}
+
+.add1 button {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background: #22c55e;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 600;
+}
+
+.add1 button:hover {
+  background: #16a34a;
+}
+
+/* MENU */
+.menu1 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.card1 {
+  background: #1e293b;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card1:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #22c55e;
+}
+
+.card1 img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.info1 {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.info1 h4 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.info1 p {
+  color: #22c55e;
+  font-weight: 500;
+}
+
+.card1 button {
+  padding: 8px;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.card1 button:hover {
+  background: #16a34a;
+  color: #000;
+}
+
+.deleteBtn {
+  background: #ef4444;
+  color: #fff;
+}
+
+.deleteBtn:hover {
+  background: #dc2626;
+}
+
+/* TABLE PAGE */
+.tableAdd {
+  padding: 20px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.tableAdd input {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background: #1e293b;
+  color: #fff;
+  width: 200px;
+}
+
+.tableAdd button {
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: none;
+  background: #22c55e;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.tableAdd button:hover {
+  background: #16a34a;
+}
+
+.tableList {
+  padding: 20px;
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.tableItem {
+  padding: 15px 20px;
+  background: #22c55e;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #000;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.tableItem:hover {
+  background: #16a34a;
+  transform: scale(1.05);
+}
+
+/* CART */
+.cartModal1 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  background: rgba(0, 0, 0, 0.7);
+  justify-content: center;
+  align-items: center;
+}
+
+.cartBox1 {
+  background: #020617;
+  width: 350px;
+  max-width: 90%;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.cartBox1 h3 {
+  margin-bottom: 10px;
+  color: #22c55e;
+}
+
+#cartItems div {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  background: #1e293b;
+  padding: 8px;
+  border-radius: 8px;
+  align-items: center;
+}
+
+#cartItems button {
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+#cartItems button:hover {
+  background: #dc2626;
+}
+
+.cartBox1 button {
+  padding: 8px 12px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.cartBox1 button:hover {
+  opacity: 0.8;
+}
+
+#total {
+  font-weight: 700;
+  color: #22c55e;
+}
+/* BASE STYLES SAME AS OLD ONE - KEEP THEM */
+
+@media screen and (max-width: 1024px) {
+  .add1, .tableAdd, .tableList {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .add1 input, .tableAdd input {
+    width: 80%;
+  }
+
+  .menu1 {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    padding: 10px;
+    gap: 15px;
+  }
+
+  .card1 img {
+    height: 140px;
+  }
+
+  .cartBox1 {
+    width: 90%;
+    margin: 50px auto;
+    padding: 15px;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .header1 {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px;
+  }
+
+  .nav1 button {
+    margin: 5px 5px 0 0;
+    width: 48%;
+  }
+
+  .menu1 {
+    grid-template-columns: 1fr;
+  }
+
+  .card1 img {
+    height: 120px;
+  }
+
+  .add1 input {
+    width: 100%;
+  }
+
+  .tableItem {
+    width: 100%;
+    text-align: center;
+  }
+
+  .cartBox1 {
+    padding: 15px;
+  }
+
+  #cartItems div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  #cartItems button {
+    align-self: flex-end;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header1">
+  <h2 class="logo1">CHEEF</h2>
+  <div class="nav1">
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('tables')">Stollar</button>
+    <button onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
+  </div>
+</header>
+
+<!-- TABLE PAGE -->
+<div id="tables" class="page">
+  <div class="tableAdd">
+    <input id="tableName" placeholder="Stol nomi (1-stol)">
+    <button onclick="addTable()">Qo‘shish</button>
+  </div>
+  <div id="tableList" class="tableList"></div>
+</div>
+
+<!-- HOME PAGE -->
+<div id="home" class="page active">
+
+  <h3 style="padding:20px">Tanlangan stol: <span id="currentTable">yo‘q</span></h3>
+
+  <div class="add1">
+    <input id="nameInput" placeholder="Ovqat nomi">
+    <input id="priceInput" placeholder="Narxi">
+    <input type="file" id="imageInput">
+    <button onclick="addFood()">Qo‘shish</button>
+  </div>
+
+  <div id="menu" class="menu1"></div>
+</div>
+
+<!-- CART -->
+<div class="cartModal1" id="cartModal">
+  <div class="cartBox1">
+    <h3>Cart</h3>
+    <div id="cartItems"></div>
+    <p>Total: $<span id="total">0</span></p>
+    <button onclick="clearCart()">Clear</button>
+    <button onclick="closeCart()">Yopish</button>
+  </div>
+</div>
+
+<script>
+
+/* STORAGE */
+let foods = JSON.parse(localStorage.getItem("foods")) || [];
+let tables = JSON.parse(localStorage.getItem("tables")) || [];
+let carts = JSON.parse(localStorage.getItem("carts")) || {}; // HAR STOL UCHUN
+
+let currentTable = localStorage.getItem("currentTable") || null;
+
+/* PAGE SWITCH */
+function showPage(p){
+  document.querySelectorAll(".page").forEach(el=>el.classList.remove("active"));
+  document.getElementById(p).classList.add("active");
+}
+
+/* TABLE SYSTEM */
+function addTable(){
+  let name = document.getElementById("tableName").value;
+  if(!name) return;
+
+  tables.push(name);
+  save();
+  renderTables();
+}
+
+function renderTables(){
+  let box = document.getElementById("tableList");
+  box.innerHTML = "";
+
+  tables.forEach(t=>{
+    box.innerHTML += `
+      <div class="tableItem" onclick="selectTable('${t}')">
+        ${t}
+      </div>
+    `;
+  });
+}
+
+function selectTable(t){
+  currentTable = t;
+  localStorage.setItem("currentTable", t);
+  document.getElementById("currentTable").innerText = t;
+  showPage("home");
+  updateCart();
+}
+
+/* FOOD */
+function addFood(){
+  let name = nameInput.value;
+  let price = priceInput.value;
+  let file = imageInput.files[0];
+
+  if(!name || !price || !file) return alert("To‘ldir!");
+
+  let reader = new FileReader();
+  reader.onload = e=>{
+    foods.push({name,price,img:e.target.result});
+    save();
+    renderMenu();
+  };
+  reader.readAsDataURL(file);
+}
+
+function renderMenu(){
+  menu.innerHTML="";
+  foods.forEach((f,i)=>{
+    menu.innerHTML+=`
+      <div class="card1">
+        <img src="${f.img}">
+        <div class="info1">
+          <h4>${f.name}</h4>
+          <p>$${f.price}</p>
+          <button onclick="addToCart(${i})">Add</button>
+          <button class="deleteBtn" onclick="deleteFood(${i})">Delete</button>
+        </div>
+      </div>
+    `;
+  });
+}
+
+function deleteFood(i){
+  foods.splice(i,1);
+  save();
+  renderMenu();
+}
+
+/* CART (PER TABLE) */
+function getCart(){
+  if(!currentTable) return [];
+  if(!carts[currentTable]) carts[currentTable]=[];
+  return carts[currentTable];
+}
+
+function addToCart(i){
+  if(!currentTable) return alert("Avval stol tanla!");
+
+  let cart = getCart();
+  cart.push(foods[i]);
+  carts[currentTable]=cart;
+  updateCart();
+}
+
+function updateCart(){
+  let cart = getCart();
+  cartCount.innerText = cart.length;
+
+  let html="";
+  let total=0;
+
+  cart.forEach((c,i)=>{
+    total+=Number(c.price);
+    html+=`
+      <div>
+        ${c.name} - $${c.price}
+        <button onclick="removeItem(${i})">❌</button>
+      </div>
+    `;
+  });
+
+  cartItems.innerHTML = html || "Bo‘sh";
+  totalEl = document.getElementById("total");
+  totalEl.innerText = total;
+
+  save();
+}
+
+function removeItem(i){
+  let cart = getCart();
+  cart.splice(i,1);
+  carts[currentTable]=cart;
+  updateCart();
+}
+
+function clearCart(){
+  carts[currentTable]=[];
+  updateCart();
+}
+
+/* CART UI */
+function openCart(){
+  document.getElementById("cartModal").style.display="block";
+}
+function closeCart(){
+  document.getElementById("cartModal").style.display="none";
+}
+
+/* SAVE */
+function save(){
+  localStorage.setItem("foods", JSON.stringify(foods));
+  localStorage.setItem("tables", JSON.stringify(tables));
+  localStorage.setItem("carts", JSON.stringify(carts));
+}
+
+/* INIT */
+renderMenu();
+renderTables();
+if(currentTable) document.getElementById("currentTable").innerText=currentTable;
+updateCart();
+
+</script>
+
+</body>
+</html>
